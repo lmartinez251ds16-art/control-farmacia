@@ -5,7 +5,7 @@ use App\Http\Controllers\MedicamentoController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
 
-// 1. Rutas solo para visitantes no autenticados (guest)
+// 1. Visitantes sin sesión
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])->name('login');
     Route::post('/login', [SesionController::class, 'store'])
@@ -13,18 +13,28 @@ Route::middleware('guest')->group(function () {
         ->name('login.store');
 });
 
-// 2. Rutas protegidas: exigen haber iniciado sesión (auth)
+// 2. Usuarios autenticados
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('inicio');
-    })->name('inicio');
-
+    Route::get('/', fn () => view('inicio'))->name('inicio');
     Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
 
-    Route::resource('clientes', ClienteController::class);
+    // Solo Administrador: gestionar catálogo de medicamentos
+    Route::middleware('rol:administrador')->group(function () {
+        Route::resource('medicamentos', MedicamentoController::class)
+            ->only(['create', 'store', 'edit', 'update']);
+        Route::patch('medicamentos/{medicamento}/estado', [MedicamentoController::class, 'cambiarEstado'])
+            ->name('medicamentos.estado');
+    });
 
+    // Administrador y Técnico en Farmacia: gestionar clientes
+    Route::middleware('rol:administrador,tecnico_farmacia')->group(function () {
+        Route::resource('clientes', ClienteController::class)
+            ->only(['create', 'store', 'edit', 'update', 'destroy']);
+    });
+
+    // Todos los roles autenticados: consulta de medicamentos y clientes (va al final)
     Route::resource('medicamentos', MedicamentoController::class)
-        ->except(['destroy']);
-    Route::patch('medicamentos/{medicamento}/estado', [MedicamentoController::class, 'cambiarEstado'])
-        ->name('medicamentos.estado');
+        ->only(['index', 'show']);
+    Route::resource('clientes', ClienteController::class)
+        ->only(['index', 'show']);
 });

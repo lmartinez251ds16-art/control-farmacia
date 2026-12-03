@@ -1,3 +1,4 @@
+<!-- resources/views/medicamentos/index.blade.php -->
 @extends('layouts.app')
 
 @section('titulo', 'Medicamentos')
@@ -37,7 +38,9 @@
         </div>
     </form>
 
-    <p><a href="{{ route('medicamentos.create') }}" role="button">+ Registrar medicamento</a></p>
+    @if (auth()->user()->tieneRol('administrador'))
+        <p><a href="{{ route('medicamentos.create') }}" role="button">+ Registrar medicamento</a></p>
+    @endif
 
     <table>
         <thead>
