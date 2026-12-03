@@ -3,6 +3,7 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\MedicamentoController;
 use App\Http\Controllers\SesionController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 // 1. Visitantes sin sesión
@@ -18,12 +19,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/', fn () => view('inicio'))->name('inicio');
     Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
 
-    // Solo Administrador: gestionar catálogo de medicamentos
+    // Solo Administrador: gestionar medicamentos y usuarios
     Route::middleware('rol:administrador')->group(function () {
         Route::resource('medicamentos', MedicamentoController::class)
             ->only(['create', 'store', 'edit', 'update']);
         Route::patch('medicamentos/{medicamento}/estado', [MedicamentoController::class, 'cambiarEstado'])
             ->name('medicamentos.estado');
+
+        Route::resource('usuarios', UsuarioController::class);
     });
 
     // Administrador y Técnico en Farmacia: gestionar clientes
