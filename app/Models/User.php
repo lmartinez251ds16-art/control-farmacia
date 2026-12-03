@@ -41,4 +41,25 @@ class User extends Authenticatable
     {
         return $this->hasMany(Auditoria::class);
     }
+
+    public const ROLES = [
+        'administrador'    => 'Administrador',
+        'almacenero'       => 'Almacenero',
+        'tecnico_farmacia' => 'Técnico en Farmacia',
+    ];
+
+    public function tieneRol(string ...$roles): bool
+    {
+        return in_array($this->rol, $roles, true);
+    }
+
+    public function esRegente(): bool
+    {
+        return $this->rol === 'administrador' && (bool) $this->permiso_regente;
+    }
+
+    public function nombreRol(): string
+    {
+        return self::ROLES[$this->rol] ?? 'Sin rol';
+    }
 }

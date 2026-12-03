@@ -44,5 +44,5 @@
         </tbody>
     </table>
 
-    {{ $clientes->links('pagination::simple-default') }}
+    {{ $clientes->links() }}
 @endsection

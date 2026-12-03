@@ -79,5 +79,5 @@
         </tbody>
     </table>
 
-    {{ $medicamentos->links('pagination::simple-default') }}
+    {{ $medicamentos->links() }}
 @endsection
