@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\MedicamentoController;
+use App\Http\Controllers\ProveedorController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
@@ -19,7 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', fn () => view('inicio'))->name('inicio');
     Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
 
-    // Solo Administrador: gestionar medicamentos y usuarios
+    // Solo Administrador: medicamentos, usuarios, categorías y proveedores
     Route::middleware('rol:administrador')->group(function () {
         Route::resource('medicamentos', MedicamentoController::class)
             ->only(['create', 'store', 'edit', 'update']);
@@ -27,6 +29,8 @@ Route::middleware('auth')->group(function () {
             ->name('medicamentos.estado');
 
         Route::resource('usuarios', UsuarioController::class);
+        Route::resource('categorias', CategoriaController::class)->except(['show']);
+        Route::resource('proveedores', ProveedorController::class);
     });
 
     // Administrador y Técnico en Farmacia: gestionar clientes

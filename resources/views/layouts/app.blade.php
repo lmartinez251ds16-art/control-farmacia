@@ -23,15 +23,17 @@
 
             @auth
                 <ul>
-                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                    <li><a href="{{ route('medicamentos.index') }}">Medicamentos</a></li>
-                    <li><a href="#">Lotes</a></li>
-                    <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
-                    <li><a href="#">Dispensaciones</a></li>
-                    @if (auth()->user()->tieneRol('administrador'))
-                        <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
-                    @endif
-                </ul>
+            <li><a href="{{ route('inicio') }}">Inicio</a></li>
+            <li><a href="{{ route('medicamentos.index') }}">Medicamentos</a></li>
+            <li><a href="#">Lotes</a></li>
+            <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
+            <li><a href="#">Dispensaciones</a></li>
+            @if (auth()->user()->tieneRol('administrador'))
+                <li><a href="{{ route('categorias.index') }}">Categorías</a></li>
+                <li><a href="{{ route('proveedores.index') }}">Proveedores</a></li>
+                <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
+            @endif
+        </ul>
                 <ul>
                     <li>
                         <small>
