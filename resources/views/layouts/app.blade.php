@@ -25,7 +25,9 @@
                 <ul>
             <li><a href="{{ route('inicio') }}">Inicio</a></li>
             <li><a href="{{ route('medicamentos.index') }}">Medicamentos</a></li>
-            <li><a href="#">Lotes</a></li>
+            <li><a href="{{ route('lotes.index') }}">Lotes</a></li>
+            <li><a href="{{ route('lotes.index') }}">Lotes</a></li>
+<li><a href="{{ route('libro-control.index') }}">Libro de Control</a></li>
             <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
             <li><a href="#">Dispensaciones</a></li>
             @if (auth()->user()->tieneRol('administrador'))

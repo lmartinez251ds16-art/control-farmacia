@@ -2,26 +2,31 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Lote extends Model
 {
-    use HasFactory;
+    protected $table = 'lotes';
 
     protected $fillable = [
-        'medicamento_id', 'proveedor_id', 'numero_lote', 'fecha_vencimiento',
-        'cantidad_inicial', 'cantidad_actual', 'precio_compra',
-        'comprobante_proveedor', 'estado',
+        'medicamento_id',
+        'proveedor_id',
+        'numero_lote',
+        'fecha_vencimiento',
+        'cantidad_inicial',
+        'cantidad_actual',
+        'precio_compra',
+        'comprobante_proveedor',
+        'estado',
     ];
 
     protected function casts(): array
     {
         return [
             'fecha_vencimiento' => 'date',
-            'precio_compra' => 'decimal:2',
+            'precio_compra'     => 'decimal:2',
         ];
     }
 
@@ -37,6 +42,6 @@ class Lote extends Model
 
     public function movimientos(): HasMany
     {
-        return $this->hasMany(MovimientoInventario::class);
+        return $this->hasMany(MovimientoInventario::class, 'lote_id');
     }
 }

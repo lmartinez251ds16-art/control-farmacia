@@ -9,11 +9,20 @@ class MovimientoInventario extends Model
 {
     protected $table = 'movimientos_inventario';
 
-    protected $fillable = ['lote_id', 'tipo', 'cantidad', 'motivo', 'usuario_id', 'fecha'];
+    protected $fillable = [
+        'lote_id',
+        'tipo',
+        'cantidad',
+        'motivo',
+        'usuario_id',
+        'fecha',
+    ];
 
     protected function casts(): array
     {
-        return ['fecha' => 'datetime'];
+        return [
+            'fecha' => 'datetime',
+        ];
     }
 
     public function lote(): BelongsTo

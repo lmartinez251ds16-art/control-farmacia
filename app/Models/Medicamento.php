@@ -81,4 +81,8 @@ class Medicamento extends Model
     {
         return (int) $this->lotes()->where('estado', 'vigente')->sum('cantidad_actual');
     }
+    public function esControlado(): bool
+    {
+        return $this->condicion_venta === 'controlado' || $this->lista_control_id !== null;
+    }
 }
