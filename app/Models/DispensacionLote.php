@@ -9,7 +9,11 @@ class DispensacionLote extends Model
 {
     protected $table = 'dispensacion_lote';
 
-    protected $fillable = ['detalle_id', 'lote_id', 'cantidad'];
+    protected $fillable = [
+        'detalle_id',
+        'lote_id',
+        'cantidad',
+    ];
 
     public function detalle(): BelongsTo
     {

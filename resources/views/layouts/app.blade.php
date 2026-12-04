@@ -29,7 +29,7 @@
             <li><a href="{{ route('lotes.index') }}">Lotes</a></li>
 <li><a href="{{ route('libro-control.index') }}">Libro de Control</a></li>
             <li><a href="{{ route('clientes.index') }}">Clientes</a></li>
-            <li><a href="#">Dispensaciones</a></li>
+            <li><a href="{{ route('dispensaciones.index') }}">Dispensaciones</a></li>
             @if (auth()->user()->tieneRol('administrador'))
                 <li><a href="{{ route('categorias.index') }}">Categorías</a></li>
                 <li><a href="{{ route('proveedores.index') }}">Proveedores</a></li>
