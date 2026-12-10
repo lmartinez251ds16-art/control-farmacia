@@ -10,14 +10,23 @@ class BalanceTrimestral extends Model
     protected $table = 'balances_trimestrales';
 
     protected $fillable = [
-        'medicamento_id', 'anio', 'trimestre', 'saldo_inicial',
-        'ingresos', 'salidas', 'ajustes', 'saldo_final',
-        'generado_por', 'fecha_generacion',
+        'medicamento_id',
+        'anio',
+        'trimestre',
+        'saldo_inicial',
+        'ingresos',
+        'salidas',
+        'ajustes',
+        'saldo_final',
+        'generado_por',
+        'fecha_generacion',
     ];
 
     protected function casts(): array
     {
-        return ['fecha_generacion' => 'datetime'];
+        return [
+            'fecha_generacion' => 'datetime',
+        ];
     }
 
     public function medicamento(): BelongsTo
@@ -25,7 +34,7 @@ class BalanceTrimestral extends Model
         return $this->belongsTo(Medicamento::class);
     }
 
-    public function generadoPor(): BelongsTo
+    public function generador(): BelongsTo
     {
         return $this->belongsTo(User::class, 'generado_por');
     }

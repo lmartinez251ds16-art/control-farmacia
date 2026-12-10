@@ -35,6 +35,11 @@
                 <li><a href="{{ route('proveedores.index') }}">Proveedores</a></li>
                 <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
             @endif
+            <li><a href="{{ route('balances.index') }}">Balances</a></li>
+            @if (auth()->user()->tieneRol('administrador'))
+                <li><a href="{{ route('configuracion.edit') }}">Configuración</a></li>
+                <li><a href="{{ route('auditoria.index') }}">Auditoría</a></li>
+            @endif
         </ul>
                 <ul>
                     <li>
